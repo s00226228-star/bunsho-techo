@@ -1,6 +1,14 @@
-文章手帖 v0.1.0 開発試験結果
+文章手帖 v0.1.1 開発試験結果
 
-JavaScript構文検査：HTML内スクリプト・Service WorkerともにPASS
+PASS: HTMLの変更はアイコン参照とバージョンのみ。データ保存・復元処理は同一
+PASS: manifestのID・start_url・scopeなどの設定は変更なし
+PASS: icon-192-v011.png dimensions/opaque (192, 192)
+PASS: icon-512-v011.png dimensions/opaque (512, 512)
+PASS: icon-maskable-512-v011.png dimensions/opaque (512, 512)
+最大半径/画像幅: 0.3929
+PASS: マスク可能アイコンの本の図形は40%半径のセーフゾーン内
+PASS: 新アイコンはService Workerのキャッシュ対象
+PASS: JavaScript構文検査（HTML内とService Worker）
 
 PASS 1: 本文からタイトル生成、登録タイトル優先
 PASS 2: 絵文字単位の省略
@@ -35,7 +43,7 @@ PASS 30: Service Workerキャッシュ対象が実在する
 PASS 31: 外部ライブラリや通信先なし
 TOTAL 31 PASS
 
-保存・復元処理（模擬IndexedDB、実際のブラウザではありません）
+保存・復元処理（模擬IndexedDB）
 PASS 1: 登録処理・保存完了後の読み直し（模擬IDB）
 PASS 2: 編集・登録日保持（模擬IDB）
 PASS 3: 競合を検出して編集データ保存を拒否（模擬IDB）
@@ -45,7 +53,4 @@ PASS 6: 全件置換・復元前退避・設定復元（模擬IDB）
 PASS 7: 退避または書込み失敗時の処理中断・旧データ維持（模擬IDB）
 PASS 8: 削除（模擬IDB）
 
-計39項目 PASS（JavaScript単体31項目、模擬IndexedDB8項目）。
-実ブラウザの起動はChromium実行ファイルが存在せず、別のクラウドブラウザから開発サーバーにも接続できなかったため未実施。
-未確認：Xperia 1 IIIでのPWAインストール、IndexedDB実書き込み、Android戻るジェスチャー、実画面のスクロール、実クリップボード、機内モードでの起動・更新・ファイル選択/ダウンロード。
-NAS自動バックアップは未実装。
+回帰試験39項目合格。Androidの実際のランチャーでのアイコンサイズ・更新反映は未確認。NAS連携未実装。

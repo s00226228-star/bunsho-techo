@@ -1,7 +1,7 @@
 "use strict";
 const CACHE_PREFIX="bunsho-techo-"+self.registration.scope+"-";
-const CACHE=CACHE_PREFIX+"v0.1.0";
-const assets=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"].map(p=>new URL(p,self.registration.scope).href);
+const CACHE=CACHE_PREFIX+"v0.1.1";
+const assets=["./","./index.html","./manifest.webmanifest","./icon-192-v011.png","./icon-512-v011.png","./icon-maskable-512-v011.png"].map(p=>new URL(p,self.registration.scope).href);
 self.addEventListener("install",event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
